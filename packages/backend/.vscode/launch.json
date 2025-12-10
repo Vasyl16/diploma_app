@@ -1,0 +1,34 @@
+{
+  // Use IntelliSense to learn about possible Node.js debug attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug NestJS (Watch Mode)",
+      "console": "integratedTerminal",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:dev"],
+      // Allows the debugger to reconnect when NestJS restarts the server
+      // due to file changes (hot reload).
+      "restart": true,
+      "skipFiles": [
+        "<node_internals>/",
+        // Optionally skip internal NestJS packages for faster stepping
+        "${workspaceFolder}/node_modules/"
+      ],
+      "protocol": "inspector"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Debug NestJS (Compiled/Dist)",
+      "cwd": "workspaceFolder",
+      "program": "{workspaceFolder}/dist/main.js",
+      "preLaunchTask": "npm: build",
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ]
+}

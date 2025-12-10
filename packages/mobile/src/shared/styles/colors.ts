@@ -1,0 +1,15 @@
+export const COLORS = Object.freeze({
+	white: '#FFFFFF',
+	mainBackground: '#EDF1F7',
+	mainBorder: '#E0E0E0',
+	mainText: '#000000',
+	secondText: '#777777',
+	error: '#FF0000',
+	buttonBg: '#3C82F6',
+	buttonDisabledBg: '#A9A9A9',
+	buttonText: '#FFFFFF',
+	activeBg: '#3C82F6',
+	cartStockBG: '#FF0000',
+	red: '#FF0000',
+	selected: '#00C853',
+});

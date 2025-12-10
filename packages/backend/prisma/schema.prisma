@@ -1,0 +1,100 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+	output   = "../generated/prisma"
+	}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String   @id @default(uuid())
+  email             String   @unique
+  password          String
+  isVerified        Boolean  @default(false)
+	fullName          String	
+  phoneNumber       String
+  shippingAddress   String
+  role              Role     @default(USER)
+  verification      Int
+  passwordResetCode Int?
+  refreshToken      String?
+  createdAt         DateTime @default(now())
+  orders            Order[]
+}
+
+
+model Product {
+  id          String   @id @default(uuid())
+  name        String
+  description String
+  inStock     Int      @default(0) @map("in_stock")
+  price       Float    @default(0)
+  category    String
+  createdAt   DateTime @default(now()) 
+  updatedAt   DateTime @updatedAt()
+  orderDetails OrderDetail[]
+}
+
+model Order {
+  orderId       String   @id @default(uuid()) @map("order_id")
+  userId        String   @map("user_id")
+  totalAmount   Float    @map("total_amount")
+  paymentStatus PaymentStatus @map("payment_status") @default(PENDING)
+  deliveryStatus DeliveryStatus @map("delivery_status") @default(PENDING)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt() @map("updated_at")
+  user          User     @relation(fields: [userId], references: [id])
+  orderDetails  OrderDetail[]
+  payments      Payment[]
+}
+
+model OrderDetail {
+  orderDetailId  String  @id @default(uuid()) @map("order_detail_id")
+  orderId        String  @map("order_id")
+  productId      String  @map("product_id")
+  quantity       Int
+  priceAtPurchase Float  @map("price_at_purchase")
+  order          Order   @relation(fields: [orderId], references: [orderId])
+  product        Product @relation(fields: [productId], references: [id])
+}
+
+model Payment {
+  paymentId      String        @id @default(uuid()) @map("payment_id")
+  orderId       String        @map("order_id")
+  totalAmount   Float         @map("total_amount")
+  paymentStatus PaymentResult @map("payment_status")
+  transactionId String?       @map("transaction_id")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt() @map("updated_at")
+  order         Order         @relation(fields: [orderId], references: [orderId])
+}
+
+enum Role {
+  USER
+  ADMIN  
+}
+
+enum PaymentStatus {
+  COMPLETE
+  FAILED
+  PENDING
+}
+
+enum PaymentResult {
+  SUCCESS
+  FAILED
+}
+
+enum DeliveryStatus {
+  PENDING
+  IN_TRANSIT
+  DELIVERED
+}
